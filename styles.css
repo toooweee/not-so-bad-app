@@ -1,0 +1,133 @@
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("./fonts/SourceSansPro-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("./fonts/SourceSansPro-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("./fonts/SourceSansPro-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans Pro";
+  src: url("./fonts/SourceSansPro-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --color-dark: #131517;
+  --color-light: #fff;
+  --color-light-grey: #adb3bf;
+
+  --font-family-base: "Source Sans Pro";
+
+  --border-radius: 30px;
+
+  --container-width: 1300px;
+  --container-padding-x: 15px;
+
+  --transition-duration: 0.2s;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-light);
+}
+
+body {
+  background-color: var(--color-dark);
+  color: var(--color-light-grey);
+  font-family: var(--font-family-base), sans-serif;
+}
+
+.container {
+  max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+  padding-inline: var(--container-padding-x);
+  margin-inline: auto;
+  margin-left: 550px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-nav-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app {
+  display: flex;
+}
+
+.calendar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 550px;
+  height: 100vh;
+  padding: 20px 0;
+  background-color: black;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  z-index: 1000;
+  overflow-y: auto;
+  animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.todo-section {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: calc(100% - 550px);
+}
+
+.todo-section-container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.todo-section-container-plans {
+  flex: 1;
+}
+
+.todo-section-container-done {
+  flex: 1;
+}
